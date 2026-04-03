@@ -6,7 +6,7 @@ Name: Hoang Diem Phuong
 
 Student ID: 24120125
 
-Class: 24CTT2
+Class: 24CTT5
 
 ## AI model used
 Model: [Facebook's mBART-large-50 model](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt)
