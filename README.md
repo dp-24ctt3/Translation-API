@@ -1,0 +1,89 @@
+# Translation API
+A REST API built with FastAPI that performs text translation across multiple language pairs using Facebook's mBART-large-50 model.
+
+## Student's info
+Name: Hoang Diem Phuong    
+
+Student ID: 24120125
+
+Class: 24CTT2
+
+## AI model used
+Model: [Facebook's mBART-large-50 model](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt)
+
+
+
+## Installation
+```bash
+# Clone the repository
+git clone 
+cd 
+
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Run the API
+
+```bash
+uvicorn main:app --reload --reload-exclude="test*"
+```
+
+The API will be available at `http://127.0.0.1:8000`.  
+Interactive docs at `http://127.0.0.1:8000/docs`.
+
+**Default settings (per request):**
+- Source language: English
+- Target language: Vietnamese
+
+**Note:**
+- First startup will download the model (~2.4GB). Runs after that will load from cache.
+- Unsupported language settings will cause error.
+- Source and target languages cannot be the same.
+
+## Endpoints
+
+### `GET /`
+Returns system description and available endpoints.
+
+### `GET /health`
+Returns the current health status of the API and whether the model is loaded.
+
+### `GET /languages`
+Returns the list of supported languages.
+
+### `POST /predict`
+Translates input text from a source language to a target language.
+
+
+## Example
+**Request body:**
+```json
+{
+    "text": "hello, world!",
+    "source_lang" : "English",
+    "target_lang" : "Vietnamese"
+}
+```
+
+**Response**
+```json
+{
+    "input": "hello, world!", 
+    "resul"': "Xin chào, thế giới!", 
+    "source_language": "English", 
+    "target_language": "Vietnamese"
+}
+```
+**Error response (unsupported language):**
+```json
+{'detail': "Unsupported source language: xxxxx. Choose from ['Arabic', 'Czech', 'German', 'English', 'Spanish', 'Estonian', 'Finnish', 'French', 'Gujarati', 'Hindi', 'Italian', 'Japanese', 'Kazakh', 'Korean', 'Lithuanian', 'Latvian', 'Burmese', 'Nepali', 'Dutch', 'Romanian', 'Russian', 'Sinhala', 'Turkish', 'Vietnamese', 'Chinese', 'Afrikaans', 'Azerbaijani', 'Bengali', 'Persian', 'Hebrew', 'Croatian', 'Indonesian', 'Georgian', 'Khmer', 'Macedonian', 'Malayalam', 'Mongolian', 'Marathi', 'Polish', 'Pashto', 'Portuguese', 'Swedish', 'Swahili', 'Tamil', 'Telugu', 'Thai', 'Tagalog', 'Ukrainian', 'Urdu', 'Xhosa', 'Galician', 'Slovene']"}
+```
+
+## Demo
+Video demo not availble yet.
+
