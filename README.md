@@ -74,7 +74,7 @@ Translates input text from a source language to a target language.
 ```json
 {
     "input": "hello, world!", 
-    "resul"': "Xin chào, thế giới!", 
+    "result": "Xin chào, thế giới!", 
     "source_language": "English", 
     "target_language": "Vietnamese"
 }
