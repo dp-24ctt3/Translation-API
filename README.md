@@ -90,6 +90,6 @@ Translates input text from a source language to a target language.
 ```
 
 ## Demo
-[![Demo](https://img.youtube.com/vi/hsriJcrOBMk/0.jpg)](https://www.youtube.com/watch?v=hsriJcrOBMk)
+<video src="demo.mp4" controls width="100%"></video>
 
 
