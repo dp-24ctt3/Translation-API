@@ -28,13 +28,18 @@ pip install -r requirements.txt
 ```
 
 ## Run the API
-
+**First, start your uvicorn server.**
 ```bash
 uvicorn main:app --reload --reload-exclude="test*"
 ```
-
 The API will be available at `http://127.0.0.1:8000`.  
 Interactive docs at `http://127.0.0.1:8000/docs`.
+
+**If you want a public URL, run this for an instant tunneling service:**
+```bash
+ssh -p 443 -R0:localhost:8000 qr@free.pinggy.io
+```
+The links that show up will be your public URLs.
 
 **Default settings (per request):**
 - Source language: English
