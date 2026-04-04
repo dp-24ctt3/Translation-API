@@ -93,3 +93,7 @@ Translates input text from a source language to a target language.
 <video src="demo.mp4" controls width="100%"></video>
 
 
+https://github.com/user-attachments/assets/90502f6d-cb2a-48db-84d9-2d65c2d9d49c
+
+
+
